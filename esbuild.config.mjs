@@ -37,8 +37,21 @@ const context = await esbuild.context({
 	logLevel: 'info',
 	sourcemap: prod ? false : 'inline',
 	treeShaking: true,
-	outfile: 'main.js',
+	outfile: 'build/plugin/main.js',
 	minify: prod,
+	plugins: [
+		{
+			name: "copy-assets",
+			setup(build) {
+				build.onEnd(async () => {
+					const { spawn } = await import("node:child_process");
+					spawn("node", ["scripts/copy-assets.mjs"], {
+						stdio: "inherit",
+					});
+				});
+			},
+		},
+	]
 });
 
 if (prod) {

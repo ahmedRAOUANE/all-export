@@ -1,32 +1,47 @@
-import obsidianmd from 'eslint-plugin-obsidianmd';
-import globals from 'globals';
-import { globalIgnores, defineConfig } from 'eslint/config';
+import obsidianmd from "eslint-plugin-obsidianmd";
+import globals from "globals";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig(
 	globalIgnores([
-		'node_modules',
-		'dist',
-		'esbuild.config.mjs',
-		'version-bump.mjs',
-		'versions.json',
-		'main.js',
-		'package.json',
-		'package-lock.json',
-		'tsconfig.json',
+		"node_modules",
+		"dist",
+		"versions.json",
 	]),
+
+	// Obsidian plugin (browser)
 	{
+		files: ["src/**/*.ts"],
 		languageOptions: {
 			globals: {
 				...globals.browser,
+				...globals.node,
 			},
 			parserOptions: {
-				projectService: {
-					allowDefaultProject: ['eslint.config.mts', 'manifest.json'],
-				},
+				projectService: true,
 				tsconfigRootDir: import.meta.dirname,
-				extraFileExtensions: ['.json'],
 			},
 		},
 	},
+
+	// Build scripts (Node)
+	{
+		files: ["scripts/**/*.mjs", "*.mjs"],
+		languageOptions: {
+			globals: {
+				...globals.node,
+			},
+		},
+	},
+
+	{
+		rules: {
+			"import/no-extraneous-dependencies": ["error", {
+				packageDir: "./",
+				allowModules: ["electron"],
+			}],
+		},
+	},
+
 	...obsidianmd.configs.recommended,
 );
