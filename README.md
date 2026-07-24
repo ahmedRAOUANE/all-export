@@ -150,7 +150,7 @@ Planned features include:
 Clone the repository:
 
 ```bash
-git clone https://github.com/<your-username>/all-export.git
+git clone https://github.com/ahmedRAOUANE/all-export.git
 ```
 
 Install dependencies:
